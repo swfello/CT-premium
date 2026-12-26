@@ -1,0 +1,27 @@
+{
+  "name": "Control de Tareas PRO",
+  "short_name": "Tareas PRO",
+  "description": "Gestión profesional de tareas escolares con posters automáticos",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050813",
+  "theme_color": "#0a0e1a",
+  "lang": "es",
+  "categories": ["education","productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Acceso Docente",
+      "short_name": "Docente",
+      "description": "Administrar tareas",
+      "url": "./index.html?mode=docente",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Control de Tareas PRO — Gestión profesional de tareas escolares">
+<title>Control de Tareas PRO</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash" class="splash">
+  <div class="splash-logo">
+    <svg viewBox="0 0 100 100" width="90" height="90">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f5d76e"/>
+          <stop offset="50%" stop-color="#d4af37"/>
+          <stop offset="100%" stop-color="#8a6d1f"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="46" fill="none" stroke="url(#g1)" stroke-width="3"/>
+      <path d="M30 52l12 12 28-30" fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <h1>Control de Tareas <span>PRO</span></h1>
+  <p>Cargando…</p>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" width="30" height="30">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#d4af37" stroke-width="4"/>
+        <path d="M30 52l12 12 28-30" fill="none" stroke="#d4af37" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Control de Tareas <b>PRO</b></span>
+    </div>
+    <button id="btnConfig" class="icon-btn" aria-label="Configuración">⚙️</button>
+  </header>
+
+  <!-- VISTA LOGIN DOCENTE -->
+  <section id="viewLogin" class="view">
+    <div class="card glass login-card">
+      <h2>Acceso Docente</h2>
+      <p class="muted">Ingresa tu clave para administrar tareas</p>
+      <input id="inputClave" type="password" inputmode="numeric" placeholder="Clave de docente" autocomplete="off">
+      <button id="btnLogin" class="btn btn-gold">Entrar</button>
+      <button id="btnModoAlumno" class="btn btn-ghost">Soy Alumno →</button>
+      <p id="loginMsg" class="error"></p>
+    </div>
+  </section>
+
+  <!-- VISTA DOCENTE -->
+  <section id="viewDocente" class="view hidden">
+    <div class="tabs">
+      <button class="tab active" data-tab="alumnos">👥 Alumnos</button>
+      <button class="tab" data-tab="tareas">📝 Tareas</button>
+      <button class="tab" data-tab="resumen">📊 Resumen</button>
+    </div>
+
+    <!-- TAB ALUMNOS -->
+    <div id="tab-alumnos" class="tab-content active">
+      <div class="card glass">
+        <h3>Nuevo Alumno</h3>
+        <div class="foto-upload">
+          <input type="file" id="alumnoFoto" accept="image/*" capture="environment" hidden>
+          <button id="btnFoto" class="foto-btn">📷</button>
+          <img id="fotoPreview" class="foto-preview hidden" alt="">
+        </div>
+        <input id="alumnoNombre" placeholder="Nombre completo">
+        <input id="alumnoGrupo" placeholder="Grupo (ej. 3°A)">
+        <input id="alumnoAsignatura" placeholder="Asignatura">
+        <button id="btnAddAlumno" class="btn btn-gold">➕ Agregar Alumno</button>
+      </div>
+      <div id="listaAlumnos" class="lista"></div>
+    </div>
+
+    <!-- TAB TAREAS -->
+    <div id="tab-tareas" class="tab-content">
+      <div class="card glass">
+        <h3>Registrar Tarea Entregada</h3>
+        <select id="selAlumnoTarea"></select>
+        <input id="tareaFecha" type="date">
+        <input id="tareaNombre" placeholder="Nombre de la tarea">
+        <select id="tareaEstado">
+          <option value="entregada">✅ Entregada</option>
+          <option value="no-entregada">❌ No entregada</option>
+        </select>
+        <button id="btnAddTarea" class="btn btn-gold">➕ Registrar</button>
+      </div>
+      <div id="listaTareas" class="lista"></div>
+    </div>
+
+    <!-- TAB RESUMEN -->
+    <div id="tab-resumen" class="tab-content">
+      <div class="card glass">
+        <h3>Resumen por Mes</h3>
+        <select id="selAlumnoResumen"></select>
+        <input id="resumenMes" type="month">
+        <button id="btnGenerarResumen" class="btn btn-gold">📊 Generar</button>
+      </div>
+      <div id="resumenContenido"></div>
+    </div>
+  </section>
+
+  <!-- VISTA ALUMNO -->
+  <section id="viewAlumno" class="view hidden">
+    <div class="tabs">
+      <button class="tab active" data-tab="a-resumen">📊 Mi Resumen</button>
+      <button class="tab" data-tab="a-perfil">👤 Perfil</button>
+    </div>
+
+    <div id="tab-a-resumen" class="tab-content active">
+      <div class="card glass">
+        <label>Seleccionar alumno</label>
+        <select id="selAlumnoVista"></select>
+        <label>Mes</label>
+        <input id="alumnoMes" type="month">
+        <button id="btnVerResumen" class="btn btn-gold">Ver Resumen</button>
+      </div>
+      <div id="alumnoResumen" class="card glass hidden"></div>
+      <button id="btnPoster" class="btn btn-gold hidden">🖼️ Generar Poster</button>
+      <button id="btnWhatsApp" class="btn btn-whatsapp hidden">💬 Compartir WhatsApp</button>
+    </div>
+
+    <div id="tab-a-perfil" class="tab-content">
+      <div id="perfilAlumno" class="card glass"></div>
+    </div>
+  </section>
+
+  <!-- MODAL CONFIG -->
+  <div id="modalConfig" class="modal hidden">
+    <div class="modal-content glass">
+      <h3>⚙️ Configuración</h3>
+      <label>Clave de docente</label>
+      <input id="cfgClave" type="text" placeholder="Clave de acceso">
+      <label>Nombre de la escuela</label>
+      <input id="cfgEscuela" type="text" placeholder="Ej. Escuela Primaria #1">
+      <label>Nombre del profesor</label>
+      <input id="cfgProfesor" type="text" placeholder="Ej. Prof. Juan Pérez">
+      <label>Color dorado</label>
+      <input id="cfgColor" type="color" value="#d4af37">
+      <label class="check"><input type="checkbox" id="cfgSonido"> Sonidos</label>
+      <label class="check"><input type="checkbox" id="cfgVibra" checked> Vibración háptica</label>
+      <div class="modal-actions">
+        <button id="btnGuardarCfg" class="btn btn-gold">Guardar</button>
+        <button id="btnCerrarCfg" class="btn btn-ghost">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL POSTER -->
+  <div id="modalPoster" class="modal hidden">
+    <div class="modal-content poster-modal">
+      <img id="posterImg" alt="Poster">
+      <div class="poster-actions">
+        <a id="btnDescargarPoster" class="btn btn-gold" download="poster.png">💾 Descargar</a>
+        <button id="btnCompartirPoster" class="btn btn-whatsapp">💬 Compartir</button>
+        <button id="btnCerrarPoster" class="btn btn-ghost">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<canvas id="posterCanvas" width="1080" height="1920" style="display:none"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>
