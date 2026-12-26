@@ -45,17 +45,36 @@
       </svg>
       <span>Control de Tareas <b>PRO</b></span>
     </div>
-    <button id="btnConfig" class="icon-btn" aria-label="Configuración">⚙️</button>
+    <div class="topbar-actions">
+      <button id="btnConfig" class="icon-btn hidden" aria-label="Configuración">⚙️</button>
+      <button id="btnLogout" class="icon-btn hidden" aria-label="Salir">🚪</button>
+    </div>
   </header>
 
-  <!-- VISTA LOGIN DOCENTE -->
+  <!-- VISTA LOGIN -->
   <section id="viewLogin" class="view">
     <div class="card glass login-card">
-      <h2>Acceso Docente</h2>
-      <p class="muted">Ingresa tu clave para administrar tareas</p>
-      <input id="inputClave" type="password" inputmode="numeric" placeholder="Clave de docente" autocomplete="off">
-      <button id="btnLogin" class="btn btn-gold">Entrar</button>
-      <button id="btnModoAlumno" class="btn btn-ghost">Soy Alumno →</button>
+      <div class="login-tabs">
+        <button class="login-tab active" data-mode="docente">👨‍🏫 Docente</button>
+        <button class="login-tab" data-mode="alumno">🎓 Alumno</button>
+      </div>
+
+      <!-- Login Docente -->
+      <div id="loginDocente">
+        <h2>Acceso Docente</h2>
+        <p class="muted">Ingresa tu clave para administrar el sistema</p>
+        <input id="inputClaveDocente" type="password" inputmode="numeric" placeholder="Clave de docente" autocomplete="off">
+        <button id="btnLoginDocente" class="btn btn-gold">Entrar</button>
+      </div>
+
+      <!-- Login Alumno -->
+      <div id="loginAlumno" class="hidden">
+        <h2>Acceso Alumno</h2>
+        <p class="muted">Ingresa tu código de 6 dígitos</p>
+        <input id="inputCodigoAlumno" type="text" inputmode="numeric" maxlength="6" placeholder="● ● ● ● ● ●" autocomplete="off" class="code-input">
+        <button id="btnLoginAlumno" class="btn btn-gold">Ver mis tareas</button>
+      </div>
+
       <p id="loginMsg" class="error"></p>
     </div>
   </section>
@@ -65,77 +84,94 @@
     <div class="tabs">
       <button class="tab active" data-tab="alumnos">👥 Alumnos</button>
       <button class="tab" data-tab="tareas">📝 Tareas</button>
+      <button class="tab" data-tab="entregas">✅ Entregas</button>
       <button class="tab" data-tab="resumen">📊 Resumen</button>
     </div>
 
     <!-- TAB ALUMNOS -->
     <div id="tab-alumnos" class="tab-content active">
       <div class="card glass">
-        <h3>Nuevo Alumno</h3>
+        <h3>Alta de Alumno</h3>
         <div class="foto-upload">
-          <input type="file" id="alumnoFoto" accept="image/*" capture="environment" hidden>
-          <button id="btnFoto" class="foto-btn">📷</button>
+          <input type="file" id="alumnoFoto" accept="image/*" hidden>
+          <button id="btnFoto" class="foto-btn" title="Opcional">📷</button>
           <img id="fotoPreview" class="foto-preview hidden" alt="">
+          <button id="btnQuitarFoto" class="btn-mini hidden">✕ Quitar</button>
         </div>
         <input id="alumnoNombre" placeholder="Nombre completo">
-        <input id="alumnoGrupo" placeholder="Grupo (ej. 3°A)">
-        <input id="alumnoAsignatura" placeholder="Asignatura">
+        <input id="alumnoGrupo" placeholder="Grupo (ej. 3°A)" list="gruposList">
+        <datalist id="gruposList"></datalist>
+        <input id="alumnoAsignatura" placeholder="Asignatura" list="asignaturasList">
+        <datalist id="asignaturasList"></datalist>
         <button id="btnAddAlumno" class="btn btn-gold">➕ Agregar Alumno</button>
+        <button id="btnCancelEdit" class="btn btn-ghost hidden">Cancelar edición</button>
       </div>
-      <div id="listaAlumnos" class="lista"></div>
+
+      <div class="card glass">
+        <h3>📥 Carga Masiva</h3>
+        <p class="muted" style="margin-bottom:10px">Sube un archivo .txt (un nombre por línea) o .xlsx/.csv (columna A: nombres)</p>
+        <input id="archivoMasivo" type="file" accept=".txt,.csv,.xlsx,.xls">
+        <input id="masivoGrupo" placeholder="Grupo por defecto (ej. 3°A)">
+        <input id="masivoAsignatura" placeholder="Asignatura por defecto">
+        <button id="btnCargarMasivo" class="btn btn-gold">📤 Procesar archivo</button>
+        <div id="masivoPreview"></div>
+      </div>
+
+      <div class="card glass">
+        <h3>Alumnos registrados</h3>
+        <input id="buscarAlumno" placeholder="🔍 Buscar alumno…" style="margin-bottom:12px">
+        <div id="listaAlumnos" class="lista"></div>
+      </div>
     </div>
 
     <!-- TAB TAREAS -->
     <div id="tab-tareas" class="tab-content">
       <div class="card glass">
-        <h3>Registrar Tarea Entregada</h3>
-        <select id="selAlumnoTarea"></select>
+        <h3>Alta de Tarea (por grupo)</h3>
+        <input id="tareaGrupo" placeholder="Grupo (ej. 3°A)" list="gruposList">
         <input id="tareaFecha" type="date">
-        <input id="tareaNombre" placeholder="Nombre de la tarea">
-        <select id="tareaEstado">
-          <option value="entregada">✅ Entregada</option>
-          <option value="no-entregada">❌ No entregada</option>
-        </select>
-        <button id="btnAddTarea" class="btn btn-gold">➕ Registrar</button>
+        <input id="tareaNombre" placeholder="Identificación / nombre de la tarea">
+        <button id="btnAddTarea" class="btn btn-gold">➕ Registrar tarea</button>
       </div>
-      <div id="listaTareas" class="lista"></div>
+      <div class="card glass">
+        <h3>Tareas registradas</h3>
+        <select id="filtroGrupoTareas"></select>
+        <div id="listaTareas" class="lista"></div>
+      </div>
+    </div>
+
+    <!-- TAB ENTREGAS -->
+    <div id="tab-entregas" class="tab-content">
+      <div class="card glass">
+        <h3>Registro de Entregas</h3>
+        <select id="entregaGrupo"></select>
+        <div id="entregaGridWrap"></div>
+      </div>
     </div>
 
     <!-- TAB RESUMEN -->
     <div id="tab-resumen" class="tab-content">
       <div class="card glass">
-        <h3>Resumen por Mes</h3>
-        <select id="selAlumnoResumen"></select>
-        <input id="resumenMes" type="month">
-        <button id="btnGenerarResumen" class="btn btn-gold">📊 Generar</button>
+        <h3>Resumen del Grupo</h3>
+        <select id="resumenGrupo"></select>
+        <div id="resumenGridWrap"></div>
       </div>
-      <div id="resumenContenido"></div>
     </div>
   </section>
 
   <!-- VISTA ALUMNO -->
   <section id="viewAlumno" class="view hidden">
-    <div class="tabs">
-      <button class="tab active" data-tab="a-resumen">📊 Mi Resumen</button>
-      <button class="tab" data-tab="a-perfil">👤 Perfil</button>
+    <div class="card glass" id="alumnoHeader"></div>
+    <div class="card glass">
+      <h3>Mis tareas</h3>
+      <div id="alumnoTareasList" class="lista"></div>
     </div>
-
-    <div id="tab-a-resumen" class="tab-content active">
-      <div class="card glass">
-        <label>Seleccionar alumno</label>
-        <select id="selAlumnoVista"></select>
-        <label>Mes</label>
-        <input id="alumnoMes" type="month">
-        <button id="btnVerResumen" class="btn btn-gold">Ver Resumen</button>
-      </div>
-      <div id="alumnoResumen" class="card glass hidden"></div>
-      <button id="btnPoster" class="btn btn-gold hidden">🖼️ Generar Poster</button>
-      <button id="btnWhatsApp" class="btn btn-whatsapp hidden">💬 Compartir WhatsApp</button>
+    <div class="card glass">
+      <h3>Estadísticas</h3>
+      <div id="alumnoStats" class="stat-grid"></div>
     </div>
-
-    <div id="tab-a-perfil" class="tab-content">
-      <div id="perfilAlumno" class="card glass"></div>
-    </div>
+    <button id="btnPosterAlumno" class="btn btn-gold">🖼️ Generar mi poster</button>
+    <button id="btnWhatsAppAlumno" class="btn btn-whatsapp">💬 Compartir por WhatsApp</button>
   </section>
 
   <!-- MODAL CONFIG -->
@@ -159,6 +195,33 @@
     </div>
   </div>
 
+  <!-- MODAL EDITAR ALUMNO -->
+  <div id="modalEditarAlumno" class="modal hidden">
+    <div class="modal-content glass">
+      <h3>✏️ Editar Alumno</h3>
+      <div class="foto-upload">
+        <input type="file" id="editFoto" accept="image/*" hidden>
+        <button id="btnEditFoto" class="foto-btn">📷</button>
+        <img id="editFotoPreview" class="foto-preview hidden" alt="">
+        <button id="btnEditQuitarFoto" class="btn-mini hidden">✕ Quitar</button>
+      </div>
+      <input id="editNombre" placeholder="Nombre completo">
+      <input id="editGrupo" placeholder="Grupo" list="gruposList">
+      <input id="editAsignatura" placeholder="Asignatura" list="asignaturasList">
+      <label>Código de acceso (6 dígitos)</label>
+      <input id="editCodigo" type="text" maxlength="6" inputmode="numeric">
+      <div class="modal-actions">
+        <button id="btnGuardarEdit" class="btn btn-gold">Guardar cambios</button>
+        <button id="btnCerrarEdit" class="btn btn-ghost">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RESUMEN ALUMNO -->
+  <div id="modalResumenAlumno" class="modal hidden">
+    <div class="modal-content glass" id="modalResumenContent"></div>
+  </div>
+
   <!-- MODAL POSTER -->
   <div id="modalPoster" class="modal hidden">
     <div class="modal-content poster-modal">
@@ -175,6 +238,8 @@
 
 <canvas id="posterCanvas" width="1080" height="1920" style="display:none"></canvas>
 
+<!-- SheetJS para leer Excel -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
